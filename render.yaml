@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ai-company-gateway
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: AGENT2API_ADMIN_USER
+        value: admin
+      - key: AGENT2API_ADMIN_PASSWORD
+        sync: false
+      - key: AGENT2API_PROXY_API_KEY
+        sync: false
+      - key: AGENT2API_CAPTCHA_ENABLED
+        value: "0"
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: VOLCENGINE_API_KEY
+        sync: false
